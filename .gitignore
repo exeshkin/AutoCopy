@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+artifacts/
+tests/Target/bin/
+tests/Target/obj/
+tests/Target/dist/
+*.log
+*.base.json
+.zcode/
