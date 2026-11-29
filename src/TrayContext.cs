@@ -140,7 +140,9 @@ namespace Autocopy
             get
             {
                 AssemblyInformationalVersionAttribute attr = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>();
-                return attr != null && attr.InformationalVersion.Length > 0 ? attr.InformationalVersion : VersionText;
+                string full = attr != null && attr.InformationalVersion.Length > 0 ? attr.InformationalVersion : VersionText;
+                int plus = full.IndexOf('+'); // the SDK appends its own source revision after "+"
+                return plus > 0 ? full.Substring(0, plus) : full;
             }
         }
 
