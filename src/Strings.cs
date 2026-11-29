@@ -55,21 +55,23 @@ namespace Autocopy
         public static string PreviewImage { get { return R("изображение", "image"); } }
         public static string PreviewNonText { get { return R("не текст", "non-text"); } }
 
-        public static string AboutText(string version)
+        public static string AboutEmail { get { return "mail@alsnet.ru"; } }
+        public static string MenuContact { get { return R("Связь:", "Contact:"); } }
+
+        public static string AboutBody(int longPressMs)
         {
+            string sec = (longPressMs / 1000.0).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
             return R(
-                "Autocopy " + version + "\n\n" +
                 "• Выделите текст мышью или клавиатурой — он сразу попадёт в буфер обмена (иконка мигает).\n" +
-                "• Долгое нажатие левой кнопки (2 с) — вставка в месте нажатия.\n" +
+                "• Долгое нажатие левой кнопки (" + sec + " с) — вставка в месте нажатия.\n" +
                 "• Выделили другой текст и сразу вставляете — подставится прежнее содержимое буфера.\n" +
-                "• Долгое нажатие правой кнопки (2 с) — меню базы у курсора.\n" +
+                "• Долгое нажатие правой кнопки (" + sec + " с) — меню базы у курсора.\n" +
                 "• Ctrl+V работает как обычно.\n\n" +
                 "Подробнее о настройке и ограничениях — в README.md.",
-                "Autocopy " + version + "\n\n" +
                 "• Select text with the mouse or keyboard — it is copied to the clipboard at once (the icon flashes).\n" +
-                "• Long press of the left button (2 s) — paste where you pressed.\n" +
+                "• Long press of the left button (" + sec + " s) — paste where you pressed.\n" +
                 "• Select new text and paste at once — the previous clipboard content is pasted instead.\n" +
-                "• Long press of the right button (2 s) — base menu at the cursor.\n" +
+                "• Long press of the right button (" + sec + " s) — base menu at the cursor.\n" +
                 "• Ctrl+V works as usual.\n\n" +
                 "See README.md for settings and limitations.");
         }

@@ -35,6 +35,7 @@ namespace Autocopy
         private readonly bool _isElevated;
         private ContextMenuStrip _cursorMenu; // the popup opened at the cursor; disposed when replaced
         private string _pendingPastePrev;     // the previous-clipboard text captured by the armed gesture
+        private AboutForm _about;             // the About window; opened once, reactivated afterwards
         private DateTime _iniStamp;
         private bool _paused, _shutDown, _hotkeySaveOn, _hotkeyBaseOn;
 
@@ -133,6 +134,30 @@ namespace Autocopy
             }
         }
 
+        /// <summary>Version shown in the About window: 1.0.&lt;commit count&gt; plus the short commit hash.</summary>
+        private static string VersionFull
+        {
+            get
+            {
+                AssemblyInformationalVersionAttribute attr = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>();
+                return attr != null && attr.InformationalVersion.Length > 0 ? attr.InformationalVersion : VersionText;
+            }
+        }
+
+        /// <summary>Opens the About window once; repeated calls just bring the existing one to the front.</summary>
+        private void ShowAbout()
+        {
+            if (_about == null || _about.IsDisposed)
+            {
+                _about = new AboutForm(S.AppName, VersionFull, S.AboutBody(_settings.LongPressMs), S.AboutEmail);
+                _about.Show(_owner);
+                return;
+            }
+            if (_about.WindowState == FormWindowState.Minimized) _about.WindowState = FormWindowState.Normal;
+            _about.Show(_owner);
+            _about.Activate();
+        }
+
         // ------------------------------------------------------------------ settings
 
         private void ApplySettings()
@@ -227,7 +252,7 @@ namespace Autocopy
             items.Add(Item(S.MenuSettings, OpenSettings));
             items.Add(Item(S.MenuOpenFolder, delegate { OpenInExplorer(_settings.DataDir); }));
             if (!_isElevated) items.Add(Item(S.MenuRestartElevated, RestartElevated));
-            items.Add(Item(S.MenuAbout, delegate { MessageBox.Show(_owner, S.AboutText(VersionText), S.AppName, MessageBoxButtons.OK, MessageBoxIcon.Information); }));
+            items.Add(Item(S.MenuAbout, ShowAbout));
             items.Add(Item(S.MenuExit, Shutdown));
         }
 
@@ -492,6 +517,7 @@ namespace Autocopy
             _tray.Dispose();
             _menu.Dispose();
             if (_cursorMenu != null) { try { _cursorMenu.Dispose(); } catch { } }
+            if (_about != null) { try { _about.Dispose(); } catch { } }
             _cue.Dispose();
             _owner.Dispose();
             _messageWindow.Dispose();
